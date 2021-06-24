@@ -15,7 +15,7 @@ Exemplos:
 São tabelas com informações potencialmente usadas por muitos usuários. Como o número de veículos por hora de uma linha.
 Essas tabelas normalmente derivam da `<nome_original>_tratada`
 
-- Definição: `<nome_original>_agg_<unidades_agregadas>
+- Definição: `<nome_original>_agg_<unidades_agregadas>`
 - Manter no dataset original
 
 Exemplos:
