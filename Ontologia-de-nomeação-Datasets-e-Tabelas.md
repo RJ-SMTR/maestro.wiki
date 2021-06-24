@@ -1,3 +1,7 @@
+## 0. Datasets e tabelas com dados "brutos"
+
+Toda nomeação deve seguir a ontologia do [Base dos Dados](https://basedosdados.github.io/mais/style_data/#nomea%C3%A7%C3%A3o-de-bases-e-tabelas)
+
 ## 1. Tabelas com tratamentos básicos 
 
 - Definição: `<nome_original>_tratada`
