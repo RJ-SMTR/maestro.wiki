@@ -1,3 +1,7 @@
+Documentos:
+- [Transição de ontologia](https://docs.google.com/spreadsheets/d/1yXBFHVYp2FaH2Dlq_wtc6V9mSRa2F3U3yHmDhuZCzoU/)
+- [Pasta no drive com dados](https://drive.google.com/drive/folders/1ccGgR5l6ACfhH3udgePc-lEjadreb30X?usp=sharing)
+
 ## 0. Datasets e tabelas com dados "brutos"
 
 Toda nomeação deve seguir a ontologia do [Base dos Dados](https://basedosdados.github.io/mais/style_data/#nomea%C3%A7%C3%A3o-de-bases-e-tabelas)
