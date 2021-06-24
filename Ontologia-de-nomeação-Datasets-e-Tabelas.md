@@ -44,7 +44,31 @@ Exemplos de sufixo:
 - `_2021_01_10` &#8594; Registros do dia 2021-01-10
 - `_2021_01_10_10` &#8594; Registros intre 10:00 e 10:59
 
-## 3. Tabelas com tratamentos específicos que podem derivar de +1 dataset.
+## 3. Tabelas com tratamentos intermediários que não serão usadas por usuários.
 
-- Dashboards
-- Projetos 
+Algumas tabelas são resultados intermediários para chegar em na tabela final. Por exemplo, para 
+calcular a velocidade dos veículos é necessário criar uma tabela intermediária para chegar na
+tabela tratada final.
+
+- Definição: `inter_<nome_original>_<descricao>
+
+Exemplos: 
+- `inter_registros_velocidade`
+
+## 4. Datasets e Tabelas de projetos e dashboards
+
+No caso de dashboards, algumas visões serão necessárias exclusivamente para o dashboard. Por exemplo, os últimos 8 dias
+de registros de gps. Essa é uma tabela com pouco uso fora desse caso específico.
+
+No caso de projetos, tabelas podem ser criadas dentro de um contexto específico. Por exemplo, a aplicação para gerar a 
+matriz OD terá várias tabelas que vem agregações, consultas e procedimentos. Nesse caso, todas específicas desse projeto
+
+- Definicão:
+`dashboard_<nome_dashboard>`
+`projeto_<nome_projeto>`
+
+Exemplos:
+- `dashboard_monitoramento_brt`
+- `projeto_matrix_od`
+
+
