@@ -26,7 +26,7 @@ Exemplos:
 
 ### 2.1 Para intervalos de algum ponto até hoje, usar o quantidade + unidade.
 
-- Definição: `<qtdade>_<unidade>`
+- Definição: `<nome_tabela>_<qtdade>_<unidade>`
   - `<qtdade>` é um inteiro
   - `<unidade>` é um valor temporal:
     - minutos
@@ -36,9 +36,9 @@ Exemplos:
     - anos
 
 Exemplos de sufixo:
-- `_7_dias`
-- `_12_horas`
-- `_15_minutos`
+- `registros_tratada_7_dias`
+- `registros_tratada_12_horas`
+- `registros_tratada_15_minutos`
 
 ### 2.2 Tabelas com intervalos fixos. 
 
