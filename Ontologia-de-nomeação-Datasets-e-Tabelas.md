@@ -42,12 +42,16 @@ Exemplos de sufixo:
 
 ### 2.2 Tabelas com intervalos fixos. 
 
-- Definição: `<%Y %m %d %H %M %S>`
+- Definição: `<nome_original>_<%Y %m %d %H %M %S>`
   - Quando há uma omissão da unidade, se assume que todo o intervalo omitido é contemplado.
 
+- Definição: `<nome_original>_<%Y %m %d %H %M %S>_ate_<%Y %m %d %H %M %S>`
+  - intervalo específico
+
 Exemplos de sufixo:
-- `_2021_01_10` &#8594; Registros do dia 2021-01-10
-- `_2021_01_10_10` &#8594; Registros intre 10:00 e 10:59
+- `registros_tratada_2021_01_10` &#8594; Registros do dia 2021-01-10
+- `registros_tratada_2021_01_10_10` &#8594; Registros intre 10:00 e 10:59
+- `registros_tratada_2021_01_10_ate_2021_02_10` &#8594; Registros entre 2021-01-10 e 2021-02-10
 
 ## 3. Tabelas com tratamentos intermediários que não serão usadas por usuários.
 
@@ -55,10 +59,11 @@ Algumas tabelas são resultados intermediários para chegar em na tabela final. 
 calcular a velocidade dos veículos é necessário criar uma tabela intermediária para chegar na
 tabela tratada final.
 
-- Definição: `inter_<nome_original>_<descricao>
+- Definição: `aux_<nome_original>_<descricao>
+- Manter no dataset que da tabela resultado
 
 Exemplos: 
-- `inter_registros_velocidade`
+- `aux_registros_velocidade`
 
 ## 4. Datasets e Tabelas de projetos e dashboards
 
@@ -68,12 +73,18 @@ de registros de gps. Essa é uma tabela com pouco uso fora desse caso específic
 No caso de projetos, tabelas podem ser criadas dentro de um contexto específico. Por exemplo, a aplicação para gerar a 
 matriz OD terá várias tabelas que vem agregações, consultas e procedimentos. Nesse caso, todas específicas desse projeto
 
-- Definicão:
+- Definicão nome do dataset:
 `dashboard_<nome_dashboard>`
 `projeto_<nome_projeto>`
 
-Exemplos:
+Exemplos de novos datasets:
 - `dashboard_monitoramento_brt`
 - `projeto_matrix_od`
 
+## 5. Tabelas de transição
 
+Quando precisar alterar nome da tabela, nome de coluna ou conteúdo dos dados seguir esses passos:
+
+1. Se a nova tabela tiver o mesmo nome da anterior, então criar uma cópia com o prefixo `temp_`. Se não tiver o mesmo nome, então criar tabela nova, mas não deletar a antiga.
+2. Documentar a mudança e avisar @marcio ou @vitor ou qualquer usuário do serviço
+3. Quando o serviço já estiver adaptado para a nova tabela, tirar o `temp_` ou deletar tabela antiga.
