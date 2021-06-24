@@ -16,6 +16,7 @@ São tabelas com informações potencialmente usadas por muitos usuários. Como 
 Essas tabelas normalmente derivam da `<nome_original>_tratada`
 
 - Definição: `<nome_original>_agg_<unidades_agregadas>
+- Manter no dataset original
 
 Exemplos:
 - `registros_agg_linha_hora`
