@@ -8,7 +8,7 @@ Toda nomeação deve seguir a ontologia do [Base dos Dados](https://basedosdados
 - Manter no dataset original e nomear a tabela com o nome da tabela original + `tratada`
 
 Exemplos:
-- `br_rj_riodejaneiro_gps_brt.registros_tratada`
+- `br_rj_riodejaneiro_brt_gps.registros_tratada`
 
 ### 1.1 Tabelas com agregações básicas. 
 
