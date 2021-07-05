@@ -46,7 +46,7 @@ docker stop $(docker ps -a -q)
 docker-compose up --build -d
 ```
 
-7. Cheque se o build funcionou usando o comando `docker ps`, a saída deverá ser similar à:
+7. Cheque se o build funcionou usando o comando `docker ps`, a saída deverá ser similar a:
 ```
 CONTAINER ID   IMAGE                    COMMAND                  CREATED         STATUS         PORTS                    NAMES
 b59080461555   test_dagster_daemon      "dagster-daemon run"     8 seconds ago   Up 6 seconds                            dagster_daemon
