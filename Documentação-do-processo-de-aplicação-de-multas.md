@@ -22,6 +22,27 @@ Os dados geoespaciais, tanto do SPPO quanto do BRT, são capturados a cada 1 min
 
 * A partir dessa agregação, calculamos a frota operante média para um dado período de tempo, usando uma média simples da contagem de veículos  por período especificado, por exemplo, nos chamados picos da manhã (5:00 às 8:00) e pico da noite (16:00 às 19:00), e cruzamos essas informações com as fornecidas pelo SIGMOB sobre a frota planejada para cada período. Temos campos que representam uma frota medida abaixo de 100% e abaixo de 80% do planejado.
 
+### Casos excepcionais de falta de registros
+
+A falta de registros de gps podem acontecer por algumas razões:
+
+1. O sistema de captura da SMTR está fora do ar
+2. A API do [onibus/BRT] está fora do ar
+3. A API do [onibus/BRT] retorna um resultado nulo
+
+Regra 1.
+ O cálculo de multa para a hora só será efetuado se a captura da SMTR tiver adquirido pelo menos 45 registros. Isto é, o problema tipo 1 aconteceu em menos de 15 vezes na hora.
+
+Regra 2.
+ Se API apresentar problemas do tipo 2 ou 3 em mais de 10% dos registros capturados pela SMTR, a API será considerada instável e passível de multa.
+
+Exemplos: 
+
+1. A SMTR capturou 60 registros na hora e a API apresentou problemas do tipo 2 ou 3 em 5 registros. Então, a API apresentou problemas 5/60 = 8.3%, logo **não será passível de multa**
+2. A SMTR capturou 60 registros na hora e a API apresentou problemas do tipo 2 ou 3 em 10 registros. Então, a API apresentou problemas 10/60 = 16.6%, logo será **passível de multa**
+3. A SMTR capturou 45 registros e a API apresentou problemas do tipo 2 ou 3 em 5 registros. Então, a API apresentou problemas 5/45 = 11.1%, logo será **passível de multa**
+4. A SMTR capturou 30 registros, então a hora não entrará no calculo da média.
+
 ### Monitoramento de _uptime_ das API's:
 
 * A _timestamp_ gerada ao baixar os dados, também é utilizada para subir uma tabela chamada `registros_logs` dentro do mesmo _dataset_ que a tabela de registros original. Essa tabela monitora, para cada requisição feita, se a mesma foi bem sucedida ou se ocorreu algum erro. Na tabela, o campo `sucesso` assume valores booleanos e `erro` é nulo para caso de sucesso na requisição.
